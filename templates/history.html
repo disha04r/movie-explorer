@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Watch History</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+<div class="container">
+
+
+    <h1>📜 Watch History</h1>
+
+    {% if history %}
+        <ul>
+            {% for item in history %}
+                <li>{{ item[1] }}</li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>No watch history yet.</p>
+    {% endif %}
+
+    <a href="/">⬅ Back to Search</a>
+    </div>
+</body>
+</html>

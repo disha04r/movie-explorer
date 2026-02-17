@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Movie Explorer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+
+<body>
+<div class="container">
+
+
+    <h1>🎬 Movie & TV Show Explorer</h1>
+<a href="/watchlist">❤️ View Watchlist</a>
+<hr>
+<br>
+<a href="/upcoming">🗓️ View Upcoming Releases</a>
+<hr>
+
+
+
+    <form method="POST">
+        <input type="text" name="movie_name" placeholder="Enter movie name" required>
+        <button type="submit">Search</button>
+    </form>
+
+    {% if movie %}
+        {% if movie.Response == "True" %}
+        <h3>📺 Where to Watch</h3>
+<p><b>Type:</b> {{ movie.Type }}</p>
+<p><b>DVD Release:</b> {{ movie.DVD }}</p>
+<p><b>Production:</b> {{ movie.Production }}</p>
+
+       <form method="POST" action="/add_to_watchlist">
+    <input type="hidden" name="title" value="{{ movie.Title }}">
+    <input type="hidden" name="year" value="{{ movie.Year }}">
+    <input type="hidden" name="poster" value="{{ movie.Poster }}">
+
+    <label>⭐ Rating:</label>
+    <select name="rating" required>
+        <option value="1">1</option>
+        <option value="2">2</option>
+        <option value="3">3</option>
+        <option value="4">4</option>
+        <option value="5">5</option>
+    </select>
+
+    <br><br>
+    <button type="submit">❤️ Add to Watchlist</button>
+</form>
+
+
+            <h2>{{ movie.Title }}</h2>
+            <p><b>Genre:</b> {{ movie.Genre }}</p>
+<p><b>Director:</b> {{ movie.Director }}</p>
+<p><b>Actors:</b> {{ movie.Actors }}</p>
+<p><b>Runtime:</b> {{ movie.Runtime }}</p>
+<p><b>Language:</b> {{ movie.Language }}</p>
+
+            <p><b>Year:</b> {{ movie.Year }}</p>
+            <p><b>Rating:</b> {{ movie.imdbRating }}</p>
+            <p><b>Plot:</b> {{ movie.Plot }}</p>
+            <img src="{{ movie.Poster }}" alt="Movie Poster" width="200">
+        {% else %}
+            <p>❌ Movie not found. Try again.</p>
+        {% endif %}
+    {% endif %}
+</div>
+
+</body>
+</html>

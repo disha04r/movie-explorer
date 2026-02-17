@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Watchlist</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+<div class="container">
+
+
+    <h1>❤️ My Watchlist</h1>
+    <form method="GET" action="/watchlist">
+    <label>Filter by Rating:</label>
+    <select name="rating">
+        <option value="">All</option>
+        <option value="1">1 ⭐</option>
+        <option value="2">2 ⭐</option>
+        <option value="3">3 ⭐</option>
+        <option value="4">4 ⭐</option>
+        <option value="5">5 ⭐</option>
+    </select>
+    <button type="submit">Filter</button>
+</form>
+
+<hr>
+
+
+    {% if movies %}
+        {% for movie in movies %}
+            <div>
+                <h3>{{ movie[1] }} ({{ movie[2] }})</h3>
+<p>⭐ Rating: {{ movie[4] }}/5</p>
+<img src="{{ movie[3] }}" width="150">
+<hr>
+
+            </div>
+        {% endfor %}
+    {% else %}
+        <p>No movies in watchlist yet.</p>
+    {% endif %}
+
+    <a href="/">⬅ Back to Search</a>
+</div>
+</body>
+
+</html>
